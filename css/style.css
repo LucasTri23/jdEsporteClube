@@ -33,6 +33,11 @@ img { max-width: 100%; display: block; }
 a { color: inherit; }
 button { font: inherit; cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.agenda-month { display: inline-grid; gap: 5px; margin-bottom: 16px; }
+.agenda-month input {
+  padding: 8px 12px; border-radius: 8px; border: 1px solid var(--muted);
+  background: var(--bg); color: var(--text); color-scheme: dark; font: inherit;
+}
 
 .container { width: min(1180px, 100% - 32px); margin-inline: auto; }
 .section { padding: clamp(72px, 10vw, 130px) 0; position: relative; }

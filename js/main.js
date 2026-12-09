@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   "use strict";
 
   const $ = (s, root = document) => root.querySelector(s);
@@ -277,6 +277,21 @@
   const fmtDate = (iso) => toDate(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
   const isNew = (iso) => (Date.now() - toDate(iso)) / 864e5 <= 7;
 
+  revealAll();
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    try {
+      const response = await fetch("api/conteudo", { signal: AbortSignal.timeout(5000) });
+      if (response.ok) {
+        const content = await response.json();
+        if (Array.isArray(content.comunicados) && Array.isArray(content.agenda)) {
+          window.COMUNICADOS = content.comunicados;
+          window.AGENDA = content.agenda;
+          $("#adminLink").hidden = false;
+        }
+      }
+    } catch { /* Usa o conteúdo do arquivo quando o servidor não está disponível. */ }
+  }
+
   const news = (window.COMUNICADOS || []).slice().sort((a, b) =>
     (b.fixado === true) - (a.fixado === true) || toDate(b.data) - toDate(a.data));
   const grid = $("#newsGrid");
@@ -364,26 +379,33 @@
   }
 
   /* ================= AGENDA ================= */
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const agenda = (window.AGENDA || [])
-    .filter((g) => toDate(g.data) >= today)
+  const currentMonth = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }).slice(0, 7);
+  const agenda = (window.AGENDA || []).slice()
     .sort((a, b) => toDate(a.data) - toDate(b.data) || String(a.hora).localeCompare(String(b.hora)));
   const agendaList = $("#agendaList");
-  agendaList.innerHTML = agenda.length
-    ? agenda.map((g) => {
+  const month = $("#agendaMonth");
+  month.value = currentMonth;
+
+  function renderAgenda() {
+    if (!month.value) month.value = currentMonth;
+    const events = agenda.filter((event) => event.data.startsWith(month.value));
+    agendaList.innerHTML = events.length
+    ? events.map((g) => {
         const d = toDate(g.data);
         const mon = d.toLocaleDateString("pt-BR", { month: "short" }).replace(".", "");
         const wd = d.toLocaleDateString("pt-BR", { weekday: "long" });
-        return `<li data-reveal>
+        return `<li>
           <div class="agenda__date"><b>${String(d.getDate()).padStart(2, "0")}</b><span>${esc(mon)}</span></div>
           <div class="agenda__info">
-            <h3>${esc(g.categoria)} · Joana D'Arc × ${esc(g.adversario)}</h3>
+            <h3>${esc(g.categoria)} · ${g.titulo ? esc(g.titulo) : "Joana D'Arc × " + esc(g.adversario)}</h3>
             <p>${esc(g.tipo)} · ${esc(wd)} · ${esc(g.local)}</p>
           </div>
           <div class="agenda__time">${esc(g.hora)}</div>
         </li>`;
       }).join("")
-    : `<li><div class="agenda__info"><h3>Nenhum jogo agendado no momento</h3><p>Acompanhe os comunicados e o Instagram para novidades.</p></div></li>`;
-
-  revealAll();
+    : `<li><div class="agenda__info"><h3>Nenhum compromisso neste mês</h3></div></li>`;
+    if (hasGsap && !reduceMotion) ScrollTrigger.refresh();
+  }
+  month.addEventListener("change", renderAgenda);
+  renderAgenda();
 })();

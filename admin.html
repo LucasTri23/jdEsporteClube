@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel administrativo | Joana D'Arc Esporte Clube</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body>
+  <main class="container admin">
+    <header class="admin__header">
+      <a href="/" class="nav__brand">
+        <img src="/assets/logo.jpg" alt="" width="48" height="48">
+        <span>Joana D'Arc <small>Esporte Clube</small></span>
+      </a>
+      <a href="/" class="btn btn--ghost btn--sm">Voltar ao site</a>
+    </header>
+    <h1>Painel administrativo</h1>
+    <p id="status" role="status">Carregando conteúdo…</p>
+    <div id="editor" hidden>
+      <nav class="admin__toolbar" aria-label="Conteúdo">
+        <button type="button" class="chip" data-section="comunicados" aria-pressed="true">Comunicados</button>
+        <button type="button" class="chip" data-section="agenda" aria-pressed="false">Agenda mensal</button>
+      </nav>
+      <div class="admin__columns">
+        <section class="admin__card" aria-labelledby="listTitle">
+          <div class="admin__toolbar">
+            <h2 id="listTitle">Comunicados</h2>
+            <button type="button" id="newItem" class="btn btn--ghost btn--sm">Novo comunicado</button>
+          </div>
+          <label id="monthFilter" hidden>Mês da agenda <input type="month" id="month" required></label>
+          <ul id="items" class="admin__items"></ul>
+        </section>
+        <section class="admin__card" aria-labelledby="formTitle">
+          <h2 id="formTitle"></h2>
+          <form id="itemForm">
+            <fieldset>
+              <div id="fields"></div>
+              <div class="admin__toolbar">
+                <button class="btn btn--red btn--sm" type="submit">Publicar no site</button>
+                <button class="btn btn--ghost btn--sm" type="button" id="remove" hidden>Excluir do site</button>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

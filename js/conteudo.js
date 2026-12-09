@@ -1,5 +1,5 @@
 /* =====================================================================
-   CONTEÚDO DO SITE — edite só este arquivo para atualizar o site.
+   CONTEÚDO INICIAL DO SITE — usado até a primeira publicação pelo painel.
    ---------------------------------------------------------------------
    COMUNICADOS
      id        → identificador único, sem espaços (vira o link: site/#c-id)
@@ -12,7 +12,7 @@
 
    AGENDA
      data "AAAA-MM-DD", hora "HH:MM", categoria, adversario, local, tipo
-     Jogos com data passada somem sozinhos da agenda.
+     Os compromissos são agrupados pelo mês da data.
 
    ⚠ Os itens abaixo são EXEMPLOS — troque pelos comunicados reais.
    ===================================================================== */
